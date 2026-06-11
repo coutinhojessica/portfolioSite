@@ -1,7 +1,7 @@
 @import url(global.css);
 @import url(theme.css);
 
-.container {
+.container-rodape {
   width: 100%;
   min-height: 40vh;
   display: flex;
@@ -19,16 +19,16 @@
   gap: 20px;
 }
 
-.container ul {
+.container-rodape ul {
   list-style: none;
 }
 
-.container a {
+.container-rodape a {
   text-decoration: none;
   color: var(--text-primary);
 }
 
-.container a:hover {
+.container-rodape a:hover {
   color: var(--primary);
   font-weight: 700;
 }

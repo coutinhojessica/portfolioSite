@@ -5,12 +5,11 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: center;
   flex-wrap: wrap;
+  justify-content: space-around;
   padding: 10px;
   background-color: var(--bg-primary);
   min-height: 70vh;
-  width: 100%;
 }
 
 .container-text {
@@ -18,7 +17,6 @@
   flex-direction: column;
   justify-items: center;
   text-align: center;
-  flex-grow: 1;
   flex-basis: 20%;
   padding: 0 20px;
 }
@@ -82,7 +80,6 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  flex-grow: 2;
   flex-basis: 60%;
 }
 
