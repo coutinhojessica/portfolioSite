@@ -4,145 +4,140 @@
 .cabecalho,
 .navBar,
 .navList {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
 }
 
 .cabecalho {
-  justify-content: space-around;
-  padding: 5px;
-  background: var(--bg-primary);
+    justify-content: space-between;
+    padding: 5px;
+    background: var(--bg-primary);
 }
 
 .logo {
-  width: 260px;
-  flex-shrink: 0;
+    width: 260px;
+    flex-shrink: 0;
+    
 }
 
 .navBar {
-  padding: 3px;
-  flex-basis: 80%;
-  
+    padding: 3px;
 }
 
 .iconMobile {
-  display: none;
+    display: none;
 }
 
 .navList {
-  padding: 5px;
-  justify-content: end;
-  width: 100%;
+    padding: 5px;
+    justify-content: end;
+    width: 100%;
 }
 
 .navItem {
-  list-style: none;
+    list-style: none;
 }
 
 .navList .navItem:nth-child(6) {
-  margin: 0 9%;
+    margin: 0 9%;
 }
 
 .navLink {
-  color: var(--text-primary);
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: .3s ease;
-  padding: 5px 10px;
+    color: var(--text-primary);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: 0.3s ease;
+    padding: 5px 10px;
 }
 
-.navLink:hover{
-  color: var(--primary-hover);
-  font-weight: 700;
+.navLink:hover {
+    color: var(--primary-hover);
+    font-weight: 700;
 }
 
-.btnFaleConosco{
-  background-color: var(--blue-neon);
-   padding:10px 15px ;
+.btnFaleConosco {
+    background-color: var(--blue-neon);
+    padding: 10px 15px;
 }
 
-.btnFaleConosco:hover{
-   background-color: var(--primary);
-   color: var(--text-secondary);
-    padding:10px 15px ;
+.btnFaleConosco:hover {
+    background-color: var(--primary);
+    color: var(--text-secondary);
+    padding: 10px 15px;
 }
-
 
 .btnTheme {
-  background: transparent;
-  border: none;
+    background: transparent;
+    border: none;
 }
 
 .iconTheme {
-  width: 100px;
+    width: 100px;
 }
 
 @media screen and (max-width: 1024px) {
+    .logo {
+        width: 180px;
+    }
 
-  .logo{
-    width: 180px;
-  }
+    .navBar {
+        flex-basis: 0;
+    }
 
+    .navList {
+        display: block;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 100%;
+        z-index: 1000;
+        transition: 0.6s;
+        visibility: hidden;
+        overflow-y: hidden;
+        height: 0;
+        text-align: center;
+        background: var(--bg-primary);
+    }
 
-  .navBar {
-    flex-basis: 0;
-  }
+    .navItem {
+        margin: 10% 0;
+    }
 
-  .navList {
-    display: block;
-    position: absolute;
-    top: 70px;
-    right: 0;
-    width: 100%;
-    z-index: 1000;
-    transition: 0.6s;
-    visibility: hidden;
-    overflow-y: hidden;
-    height: 0;
-    text-align: center;
-    background: var(--bg-primary);
-  }
+    .navBar.activeMenu .navList {
+        height: calc(100vh - 100px);
+        visibility: visible;
+        overflow-y: auto;
+    }
 
-  .navItem {
-    margin: 10% 0;
-  }
+    .iconMobile {
+        display: block;
+        background: transparent;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        border: none;
+    }
 
-  .navBar.activeMenu .navList {
-    height: calc(100vh - 100px);
-    visibility: visible;
-    overflow-y: auto;
-  }
+    .line1,
+    .line2,
+    .line3 {
+        border: 1px solid var(--primary);
+        width: 32px;
+        height: 2px;
+        margin: 8px;
+        transition: 0.3s;
+    }
 
-  .iconMobile {
-    display: block;
-    background: transparent;
-    padding: 0.5rem 1rem;
-    cursor: pointer;
-    border: none;
-  }
+    .navBar.activeMenu .line1 {
+        transform: rotate(-45deg) translate(-8px, 8px);
+    }
 
-  .line1,
-  .line2,
-  .line3 {
-    border: 1px solid var(--primary);
-    width: 32px;
-    height: 2px;
-    margin: 8px;
-    transition: 0.3s;
-  }
+    .navBar.activeMenu .line2 {
+        opacity: 0;
+    }
 
-  .navBar.activeMenu .line1 {
-    transform: rotate(-45deg) translate(-8px, 8px);
-  }
-
-  .navBar.activeMenu .line2 {
-    opacity: 0;
-  }
-
-  .navBar.activeMenu .line3 {
-    transform: rotate(45deg) translate(-5px, -7px);
-  }
+    .navBar.activeMenu .line3 {
+        transform: rotate(45deg) translate(-5px, -7px);
+    }
 }
